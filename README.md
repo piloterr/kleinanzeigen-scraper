@@ -15,8 +15,8 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Kleinanzeigen Ad API](#kleinanzeigen-ad-api) | `/v2/kleinanzeigen/ad` | 1 | Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller. |
-| [Kleinanzeigen Search API](#kleinanzeigen-search-api) | `/v2/kleinanzeigen/search` | 1 | List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows. |
+| [Kleinanzeigen Ad API](#kleinanzeigen-ad-api) | `/v2/kleinanzeigen/ad` | 100 | Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller. |
+| [Kleinanzeigen Search API](#kleinanzeigen-search-api) | `/v2/kleinanzeigen/search` | 100 | List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller.
 
-`GET | POST https://api.piloterr.com/v2/kleinanzeigen/ad` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/kleinanzeigen/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -213,7 +213,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows.
 
-`GET | POST https://api.piloterr.com/v2/kleinanzeigen/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/kleinanzeigen/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -393,7 +393,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/kleinanzeigen/ad` **1**, `/v2/kleinanzeigen/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/kleinanzeigen/ad` **100**, `/v2/kleinanzeigen/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Kleinanzeigen API return?
 
