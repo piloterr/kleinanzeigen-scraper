@@ -5,7 +5,7 @@ require "net/http"
 require "uri"
 
 uri = URI("https://api.piloterr.com/v2/kleinanzeigen/ad")
-uri.query = URI.encode_www_form('query' => 'https://www.kleinanzeigen.de/s-anzeige/luftpumpe-minipumpe-fahrrad/3597539896-217-15395')
+uri.query = URI.encode_www_form('query' => 'https://www.kleinanzeigen.de/s-anzeige/reduzierung-180-auf-150-fuer-2-mm-starke-rauchrohre-schwarz-ofen/3447777384-84-1887')
 
 request = Net::HTTP::Get.new(uri)
 request["x-api-key"] = ENV.fetch("PILOTERR_API_KEY")

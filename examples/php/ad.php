@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php ad.php
 
 $params = http_build_query([
-    'query' => 'https://www.kleinanzeigen.de/s-anzeige/luftpumpe-minipumpe-fahrrad/3597539896-217-15395',
+    'query' => 'https://www.kleinanzeigen.de/s-anzeige/reduzierung-180-auf-150-fuer-2-mm-starke-rauchrohre-schwarz-ofen/3447777384-84-1887',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/kleinanzeigen/ad?' . $params);

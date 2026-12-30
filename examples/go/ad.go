@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "https://www.kleinanzeigen.de/s-anzeige/luftpumpe-minipumpe-fahrrad/3597539896-217-15395")
+	params.Set("query", "https://www.kleinanzeigen.de/s-anzeige/reduzierung-180-auf-150-fuer-2-mm-starke-rauchrohre-schwarz-ofen/3447777384-84-1887")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/kleinanzeigen/ad?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

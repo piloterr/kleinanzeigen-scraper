@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Kleinanzeigen Scraper API by Piloterr – scrape Kleinanzeigen data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=kleinanzeigen-scraper"><img src="images/banner.png" alt="Kleinanzeigen Scraper API by Piloterr – scrape Kleinanzeigen data as JSON" width="100%"></a>
 </p>
 
 # Kleinanzeigen Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=kleinanzeigen-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Kleinanzeigen Scraper API** lets you extract public data from Kleinanzeigen as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Kleinanzeigen Ad API** — Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller.
-- **Kleinanzeigen Search API** — List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows.
+- **Kleinanzeigen Ad API** — Read one Kleinanzeigen ad from its URL or id: price, place, date, description, attributes, images and seller details for listing monitoring.
+- **Kleinanzeigen Search API** — Search Kleinanzeigen classified ads by keyword or search URL and get titles, prices, places, dates and images for German market research.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Kleinanzeigen Ad API](#kleinanzeigen-ad-api) | `/v2/kleinanzeigen/ad` | 100 | Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller. |
-| [Kleinanzeigen Search API](#kleinanzeigen-search-api) | `/v2/kleinanzeigen/search` | 100 | List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows. |
+| [Kleinanzeigen Ad API](#kleinanzeigen-ad-api) | `/v2/kleinanzeigen/ad` | 100 | Read one Kleinanzeigen ad from its URL or id |
+| [Kleinanzeigen Search API](#kleinanzeigen-search-api) | `/v2/kleinanzeigen/search` | 100 | Search Kleinanzeigen classified ads by keyword or search URL and get titles, prices, places, dates and images for German market research. |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=kleinanzeigen-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Kleinanzeigen Ad API
 
-Read one Kleinanzeigen ad, including its price, location, date, description, images, and seller.
+Read one Kleinanzeigen ad from its URL or id: price, place, date, description, attributes, images and seller details for listing monitoring.
 
 `GET | POST https://api.piloterr.com/v2/kleinanzeigen/ad` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one Kleinanzeigen ad, including its price, location, date, description, ima
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Ad URL or numeric ad id. |
+| `query` | string | ✅ | URL of an ad on kleinanzeigen.de, or its number (6 to 12 digits). |
 
 ### Python example
 
@@ -68,7 +68,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/kleinanzeigen/ad",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "https://www.kleinanzeigen.de/s-anzeige/luftpumpe-minipumpe-fahrrad/3597539896-217-15395",
+        "query": "https://www.kleinanzeigen.de/s-anzeige/reduzierung-180-auf-150-fuer-2-mm-starke-rauchrohre-schwarz-ofen/3447777384-84-1887",
     },
     timeout=120,
 )
@@ -110,7 +110,7 @@ type KleinanzeigenAd = {
 };
 
 const params = new URLSearchParams({
-  "query": "https://www.kleinanzeigen.de/s-anzeige/luftpumpe-minipumpe-fahrrad/3597539896-217-15395",
+  "query": "https://www.kleinanzeigen.de/s-anzeige/reduzierung-180-auf-150-fuer-2-mm-starke-rauchrohre-schwarz-ofen/3447777384-84-1887",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/kleinanzeigen/ad?${params}`, {
@@ -131,7 +131,7 @@ POST https://api.piloterr.com/v2/kleinanzeigen/ad
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "https://www.kleinanzeigen.de/s-anzeige/luftpumpe-minipumpe-fahrrad/3597539896-217-15395"}
+{"query": "https://www.kleinanzeigen.de/s-anzeige/reduzierung-180-auf-150-fuer-2-mm-starke-rauchrohre-schwarz-ofen/3447777384-84-1887"}
 ```
 </details>
 
@@ -141,14 +141,14 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "id": "3597539896",
-  "url": "https://www.kleinanzeigen.de/s-anzeige/luftpumpe-minipumpe-fahrrad/3597539896-217-15395",
-  "name": "Luftpumpe Minipumpe Fahrrad",
-  "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/a1/a1f49c27-9e42-42fe-a15b-6e6a554ea8ad?rule=$_59.AUTO",
-  "price": 10,
+  "id": "3447777384",
+  "url": "https://www.kleinanzeigen.de/s-anzeige/reduzierung-180-auf-150-fuer-2-mm-starke-rauchrohre-schwarz-ofen/3447777384-84-1887",
+  "name": "Reduzierung 180 auf 150 für 2 mm starke Rauchrohre schwarz Ofen",
+  "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/e5/e5131b43-c563-473f-8670-43973afcf0d6?rule=$_59.AUTO",
+  "price": 29,
   "images": [
-    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/a1/a1f49c27-9e42-42fe-a15b-6e6a554ea8ad?rule=$_59.AUTO",
-    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/c3/c397497f-fa2f-4a8e-ac2b-0cde9cbc8d9e?rule=$_59.AUTO"
+    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/e5/e5131b43-c563-473f-8670-43973afcf0d6?rule=$_59.AUTO",
+    "https://img.kleinanzeigen.de/api/v1/prod-ads/images/7d/7db65f18-3c67-46cf-855f-54197c7d8ed3?rule=$_59.AUTO"
   ],
   "seller": {
     "url": "example",
@@ -157,27 +157,23 @@ Example response from the API reference, abridged — real values depend on the 
     "active_ads": 0,
     "member_since": "example"
   },
-  "location": "04552 Sachsen - Borna",
-  "shipping": "Nur Abholung",
-  "condition": "Sehr Gut",
-  "posted_at": "2026-12-12",
+  "location": "51645 Nordrhein-Westfalen - Gummersbach",
+  "shipping": "Versand möglich",
+  "condition": "Neu",
+  "posted_at": "2026-12-28",
   "attributes": [
     {
-      "name": "Art",
-      "value": "Zubehör"
-    },
-    {
-      "name": "Typ",
-      "value": "Andere Fahrräder"
+      "name": "Zustand",
+      "value": "Neu"
     }
   ],
   "categories": [
-    "Auto, Rad & Boot",
-    "Fahrräder & Zubehör"
+    "Haus & Garten",
+    "Heimwerken"
   ],
   "negotiable": false,
-  "description": "Fahrrad-Minipumpe\nVerstand möglich\nBin auch bei YouTube\nIch digitalisiere Hi8 Digital8 MiniDV Video8\nAuf jeden Windows PC Abspielbar. KEI…",
-  "price_display": "10 €"
+  "description": "Ofenrohr Kaminofen Reduzierung DN 180 → 150 mm – schwarz Optimieren Sie Ihren Kaminanschluss mit unserer hochwertigen Ofenrohr-Reduzierun…",
+  "price_display": "29 €"
 }
 ```
 
@@ -185,33 +181,33 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `name` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `seller` | object |  |
+| `id` | string | Ad number. |
+| `url` | string | Canonical URL of the ad. |
+| `name` | string | Title of the ad. |
+| `image` | string | URL of the first photo. |
+| `price` | integer | Asking price in euros, 0 for a give-away, null when no amount is shown. |
+| `images` | string[] | URLs of all photos. |
+| `seller` | object | Seller block: name, url, type (private or commercial), member_since and active_ads. |
 | `seller.url` | string |  |
 | `seller.name` | string |  |
 | `seller.type` | string |  |
 | `seller.active_ads` | integer |  |
 | `seller.member_since` | string |  |
-| `location` | string |  |
-| `shipping` | string |  |
-| `condition` | string |  |
-| `posted_at` | string |  |
-| `attributes[]` | object[] |  |
+| `location` | string | Postcode, state and town of the offer. |
+| `shipping` | string | Shipping option shown, such as Versand möglich or Nur Abholung. |
+| `condition` | string | Condition of the item (Zustand), when the ad gives it. |
+| `posted_at` | string | Date the ad was posted, YYYY-MM-DD. |
+| `attributes[]` | object[] | Category details as name and value pairs. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `categories` | string[] |  |
-| `negotiable` | boolean |  |
-| `description` | string |  |
-| `price_display` | string |  |
+| `categories` | string[] | Category path of the ad. |
+| `negotiable` | boolean | True when the price is marked VB (negotiable). |
+| `description` | string | Text written by the seller. |
+| `price_display` | string | Price as written on the page, such as 50 € VB. |
 
 ## Kleinanzeigen Search API
 
-List Kleinanzeigen classifieds for a keyword or a search URL, with price, location, and the date the card shows.
+Search Kleinanzeigen classified ads by keyword or search URL and get titles, prices, places, dates and images for German market research.
 
 `GET | POST https://api.piloterr.com/v2/kleinanzeigen/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -219,7 +215,7 @@ List Kleinanzeigen classifieds for a keyword or a search URL, with price, locati
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or a Kleinanzeigen search URL. |
+| `query` | string | ✅ | A keyword, searched across Germany, or the URL of a Kleinanzeigen search page, read with its filters, category, place and page number. |
 
 ### Python example
 
@@ -232,7 +228,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/kleinanzeigen/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "fahrrad",
+        "query": "lego",
     },
     timeout=120,
 )
@@ -254,10 +250,13 @@ type KleinanzeigenSearch = {
     image?: string;
     price?: number;
     location?: string;
-    posted_at?: string;
+    shipping?: string;
+    posted_at?: unknown;
     negotiable?: boolean;
+    seller_url?: string;
     description?: string;
-    image_count?: number;
+    image_count?: unknown;
+    seller_name?: string;
     price_display?: string;
   }[];
   pagination?: {
@@ -270,7 +269,7 @@ type KleinanzeigenSearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "fahrrad",
+  "query": "lego",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/kleinanzeigen/search?${params}`, {
@@ -291,7 +290,7 @@ POST https://api.piloterr.com/v2/kleinanzeigen/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "fahrrad"}
+{"query": "lego"}
 ```
 </details>
 
@@ -303,26 +302,46 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "3585121450",
-      "pro": false,
-      "url": "https://www.kleinanzeigen.de/s-anzeige/scool-faxe-24-zoll/3585121450-217-155",
-      "name": "Scool Faxe 24 Zoll",
-      "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/f5/f51dd52f-1b5f-427d-8c16-d4445fe27002?rule=$_2.AUTO",
-      "price": 200,
-      "location": "18190 Sanitz",
-      "posted_at": "Heute, 20:32",
+      "id": "3472118418",
+      "pro": true,
+      "url": "https://www.kleinanzeigen.de/s-anzeige/lego-duplo-60-bausteine-in-den-neuen-sonderfarben/3472118418-23-1676",
+      "name": "Lego Duplo 60 Bausteine in den neuen Sonderfarben",
+      "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/aa/aa997498-e396-4bd5-aec7-bb4da244be2f?rule=$_2.AUTO",
+      "price": 22,
+      "location": "53819 Neunkirchen-Seelscheid",
+      "shipping": "Versand möglich",
+      "posted_at": null,
       "negotiable": false,
-      "description": "Das Fahrrad ist 2,5 Jahre alt und kostete 599€. Hat natürlich normale Gebrauchsspuren, wurde ja...",
-      "image_count": 6,
-      "price_display": "200 €"
+      "seller_url": "https://www.kleinanzeigen.de/pro/baukloetzchenwelt",
+      "description": "⭐️ ORIGINAL LEGO DUPLO 60 oder 120 BAUSTEINE oder mehr! Bunte Zusammenstellung aus 4er und 8er...",
+      "image_count": null,
+      "seller_name": "example",
+      "price_display": "22 €"
+    },
+    {
+      "id": "3609984714",
+      "pro": false,
+      "url": "https://www.kleinanzeigen.de/s-anzeige/lego-sauron-moc/3609984714-23-764",
+      "name": "Lego Sauron Moc",
+      "image": "https://img.kleinanzeigen.de/api/v1/prod-ads/images/89/89ba386f-2ad2-47b4-ba00-232b480c6023?rule=$_2.AUTO",
+      "price": 150,
+      "location": "23858 Reinfeld",
+      "shipping": "Versand möglich",
+      "posted_at": "Heute, 20:51",
+      "negotiable": false,
+      "seller_url": null,
+      "description": "Nichtraucherhaushalt",
+      "image_count": 3,
+      "seller_name": null,
+      "price_display": "150 €"
     }
   ],
   "pagination": {
-    "next": "https://www.kleinanzeigen.de/s-seite:2/fahrrad/k0",
+    "next": "https://www.kleinanzeigen.de/s-seite:2/lego/k0",
     "page": 1,
     "per_page": 25,
-    "total_pages": 29110,
-    "total_results": 727728
+    "total_pages": 28624,
+    "total_results": 715591
   }
 }
 ```
@@ -331,7 +350,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Ads on the page: id, name, url, price, price_display, negotiable, location, posted_at, description, image, image_count, shipping, pro, seller_name and seller_ur |
 | `results[].id` | string |  |
 | `results[].pro` | boolean |  |
 | `results[].url` | string |  |
@@ -339,12 +358,15 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].image` | string |  |
 | `results[].price` | integer |  |
 | `results[].location` | string |  |
-| `results[].posted_at` | string |  |
+| `results[].shipping` | string |  |
+| `results[].posted_at` | null |  |
 | `results[].negotiable` | boolean |  |
+| `results[].seller_url` | string |  |
 | `results[].description` | string |  |
-| `results[].image_count` | integer |  |
+| `results[].image_count` | null |  |
+| `results[].seller_name` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | Current page, ads per page, total results, total pages (null when the site only shows a minimum count) and URL of the next page. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -378,7 +400,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Kleinanzeigen plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Kleinanzeigen plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=kleinanzeigen-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -394,7 +416,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/kleinanzeigen/ad` **100**, `/v2/kleinanzeigen/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/kleinanzeigen/ad` **100**, `/v2/kleinanzeigen/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=kleinanzeigen-scraper) for plans.
 
 ### What data does the Kleinanzeigen API return?
 
@@ -422,31 +444,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=kleinanzeigen-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=kleinanzeigen-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=kleinanzeigen-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=kleinanzeigen-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Kleinanzeigen is a trademark of its respective owner. This repository is not affiliated with or endorsed by Kleinanzeigen. Examples are released under the MIT license.</sub>
